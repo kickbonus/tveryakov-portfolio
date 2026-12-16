@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тверяков — Портфолио</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:black;color:white;font:13px Arial,sans-serif}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;padding:0 3vw;height:10svh}
+strong{font-size:clamp(20px,3vw,44px);letter-spacing:-.07em}
+button{color:inherit;background:none;border:0;cursor:pointer;font:inherit;padding:0}
+#toggle,nav button{padding:10px 17px;border:1px solid #666;border-radius:30px}
+#toggle:hover,nav button:hover{background:white;color:black}
+main{height:80svh;position:relative;display:grid;place-items:center;touch-action:none;user-select:none;cursor:grab;overflow:hidden}
+main:active{cursor:grabbing}
+#avatar{height:min(48svh,42vw);pointer-events:none}
+main button{position:absolute;left:50%;top:50%;width:min(9vw,13svh);height:min(8vw,11svh)}
+button img,button video{width:100%;height:100%;object-fit:contain;pointer-events:none;transition:scale .25s}
+button:hover img,button:focus-visible img{scale:1.24}
+main button:hover,main button:focus-visible{z-index:2}
+footer,nav{font:12px monospace;letter-spacing:.05em}
+footer{justify-content:center}
+header{position:sticky;top:0;background:black;z-index:5}section{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2vw;padding:3vw}
+section button{height:230px;overflow:hidden;background:#101010}
+section img,section video{object-fit:cover}
+dialog{background:#050505;color:white;max-width:none;max-height:none;width:100%;height:100dvh;border:0;padding:0}
+article{height:90dvh;display:grid;place-items:center}
+article>*{width:96vw;height:86dvh;object-fit:contain}
+[hidden]{display:none}
+@media(max-width:850px){.role{display:none}}@media(max-width:650px){section{grid-template-columns:1fr 1fr}section button{height:46vw}main button{width:15vw;height:7svh}#avatar{height:min(59vw,40svh)}footer{font-size:10px}}
+
+header{display:grid;grid-template-columns:1fr auto 1fr;font-size:15px}
+#bio{justify-self:start}
+.identity{text-align:center;font-size:21px;letter-spacing:-.04em}
+small{display:block;color:#aaa;font-size:12px;letter-spacing:0;margin-top:3px}
+.links{display:flex;justify-self:end;align-items:center;gap:2vw}
+a{color:inherit;text-decoration:none}
+a:hover,#bio:hover{color:#dfff40}
+#about{padding:10vh 9vw;font-size:clamp(20px,3vw,46px);letter-spacing:-.04em;overflow:auto}
+#about button{font-size:16px}
+#about a,#filters button.active{color:#dfff40}
+#filters{padding:2vh 3vw 0}
+#filters button{margin:6px 20px 6px 0;font-size:16px;color:#aaa}
+#avatar{height:min(41svh,34vw);transform:translateY(3%)}
+main button{width:min(12vw,18svh);height:min(11vw,15svh)}
+main button img{filter:drop-shadow(0 6px 9px #0009)}
+section button{background:#090909}
+section img{object-fit:contain}
+@media(max-width:740px){header{font-size:12px}.identity{font-size:16px}small{font-size:9px}.links a{display:none}#toggle{padding:7px}main button{width:17vw;height:8svh}#avatar{height:min(53vw,38svh)}}
+
+main button{z-index:var(--layer);will-change:transform;touch-action:none}
+main button:hover,main button:focus-visible{z-index:60;opacity:1!important}
+#avatar{z-index:30;height:min(30svh,32vw)}
+main button img{pointer-events:none}
+@keyframes reveal{from{opacity:0;transform:translateY(25px) scale(.93)}}
+@keyframes titleIn{from{opacity:0;transform:translateY(-18px);letter-spacing:.1em}}
+@media(prefers-reduced-motion:no-preference){
+header>*,#about h1,#filters{animation:titleIn .65s both}
+main,dialog[open],article>*,#about p,section button{animation:reveal .48s both}
+section button{animation-delay:var(--wait)}
+#about p{animation-delay:.15s}
+#avatar{transition:transform .19s ease-out}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.introLinks{display:flex;align-items:center;gap:1.6vw}
+.cv{display:inline-block;background:#dfff40;color:#080808;border-radius:30px;padding:9px 15px;font-weight:600;white-space:nowrap}
+.cv:hover,.cv:focus-visible{color:black;background:white}
+#about h1{font-size:clamp(34px,6vw,88px)}
+#about h2{font-size:.92em;margin:2em 0 .6em}
+#about dl{font-size:clamp(16px,2vw,28px);letter-spacing:-.02em;margin:0 0 2em}
+#about dl div{display:flex;justify-content:space-between;gap:8px;padding:1em 0;border-top:1px solid #444}
+#about dd{color:#bbb;margin:0;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+#about dl div{flex-direction:column}
+#about dd{font-size:14px}
+.introLinks{gap:7px}.cv{padding:7px 8px}
+.identity{font-size:14px}small{max-width:118px}
+}
+@media(max-width:365px){.identity{font-size:12px}small{display:none}.cv{padding:6px}.introLinks{gap:4px}header{font-size:11px}}
+
+#lang{padding:9px 5px;color:#dfff40;font-weight:bold}
+#about dt .employer{font:inherit;text-align:left;letter-spacing:inherit;padding:5px 0}
+.employer:after{content:' +';color:#dfff40}
+.employer[aria-expanded=true]{color:#dfff40}
+.employer[aria-expanded=true]:after{content:' −'}
+#jobNote{position:fixed;z-index:10;background:#dfff40;color:#121408;border-radius:14px;padding:18px 20px;width:min(395px,92vw);font:500 17px/1.35 Arial;letter-spacing:-.02em;box-shadow:0 10px 40px #0006;max-height:70dvh;overflow:auto}
+@media(max-width:480px){.links{gap:4px}#lang{padding:9px 3px}.identity{font-size:13px}#toggle{padding:7px 5px}}
+@media(max-width:370px){header{grid-template-columns:1fr 1fr;height:auto;min-height:10svh;row-gap:2px}.identity{grid-column:1/-1;grid-row:1}.introLinks,.links{grid-row:2}}
+@media(max-width:740px){#jobNote{position:static;width:100%;margin:6px 0;font-size:15px}#about dl div{flex-direction:column}}.employer:after,.employer[aria-expanded=true]{color:var(--accent)}
+#jobNote{color:#090911;font-weight:500}
+@media(prefers-reduced-motion:no-preference){#jobNote:not([hidden]){animation:jobIn .18s ease-out}@keyframes jobIn{from{opacity:0;transform:translateY(4px)}}}
+#fact{font-size:clamp(17px,2vw,28px);line-height:1.35;border-left:3px solid #dfff40;padding-left:1em;letter-spacing:-.02em;color:#d9d9d9}
+#soon{padding:10vh 3vw;font-size:clamp(20px,3vw,40px);text-align:center}
+
+#about[open]{animation-fill-mode:backwards}
+.deck{display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.3}
+.deck img{width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#121212;transition:opacity .2s}
+.deck:hover img{opacity:.8}.deck small{color:#aaa}
+</style>
+<header><div class="introLinks"><button id="bio">Обо мне</button><a class="cv" href="cv-ru.pdf" target="_blank" rel="noopener" aria-label="Открыть резюме в PDF в новой вкладке">CV ↗</a></div><div class="identity">Кирилл Тверяков<small>Graphic / Communication Designer</small></div><div class="links"><button id="lang">EN</button><button id="toggle">Проекты</button><a href="https://t.me/Kickbonus" target="_blank" rel="noopener">Telegram ↗</a></div></header>
+<dialog id="about"><button id="back">Закрыть ×</button><h1>Кирилл Тверяков</h1><p>Я графический и коммуникационный дизайнер. Разрабатываю визуальные системы для брендов — от упаковки и меню до наружной и цифровой рекламы.</p><p>Работаю с типографикой, композицией и деталями, чтобы бренд оставался узнаваемым и на кофейном стакане, и на городском билборде.</p><aside id="fact">Мало кто знает, что раньше я работал тату-мастером и рисовал эскизы для татуировок.</aside><h2>Опыт работы</h2><dl><div><dt>???</dt><dd>??? — ???</dd></div><div><dt>ЛЕПИМ и ВАРИМ</dt><dd>май 2026 — дек 2026</dd></div><div><dt>Росинтер Ресторантс</dt><dd>янв 2026 — май 2026</dd></div><div><dt>АПХ ЭКО-культура</dt><dd>дек 2024 — дек 2025</dd></div><div><dt>TOPTOP</dt><dd>ноя 2024 — янв 2025</dd></div><div><dt>МАМА ВАРИТ КОФЕ</dt><dd>авг 2023 — авг 2024</dd></div><div><dt>Бургерная Вмясо</dt><dd>июл 2023 — сен 2023</dd></div><div><dt>Кофейня coffee records</dt><dd>апр 2022 — май 2023</dd></div></dl><a href="https://t.me/Kickbonus">Написать в Telegram ↗</a></dialog>
+<main><img id="avatar" src="avatar-natural.png" alt="Кирилл Тверяков — 3D-аватар"></main>
+<div id="filters" hidden></div><p id="soon" hidden>Скоро здесь появятся тату-эскизы.</p><section hidden></section>
+<footer><span>↔ Крутите галерею</span></footer>
+<dialog><nav><button id="prev">←</button><span></span><button id="next">→</button><button id="exit">Закрыть ×</button></nav><article></article></dialog>
+<script>
+const library=["3.jpg","5.jpg","7.jpg","8.svg","10.jpg","12.jpg","14.jpg","15.jpg","16.png","17.jpeg","18.png","19.jpg","20.png","21.jpg","22.jpg","23.jpg","24.png","25.png","26.jpg","27.jpg","28.jpg","29.jpeg","30.jpg","31.png","32.jpg","33.jpg","34.jpg","35.jpg","36.jpg","39.png","40.jpg","41.png","42.webp","43.jpg","44.jpg","45.jpg","46.jpg","47.jpg","48.png","49.png","50.jpg","51.jpg","52.jpg","53.jpg","54.jpg","55.jpg","56.jpg","57.png","58.jpg","59.png","60.jpg","61.png","62.jpg","63.jpg","64.jpg","65.png","66.jpg","67.jpg","68.jpg","69.jpg","70.jpg","71.png","72.jpg","73.jpg","74.png","75.jpg","76.jpg","77.jpg","78.jpg","79.jpg","80.jpg","81.jpg","82.png","83.jpg","84.jpeg","85.jpg","86.jpg","87.jpg","88.png","89.jpg","90.jpg","91.jpg","92.jpg","93.jpg","94.jpg","95.jpg","96.jpg","97.jpg","98.jpg","99.jpg","100.jpg","101.jpg","102.jpg","103.jpg","104.jpeg","105.jpg","106.jpg","107.jpg","108.jpg","109.jpg","110.png","111.jpg","112.jpg","113.jpg","114.jpg","115.jpg","116.jpg","117.png","118.jpg","119.jpg","120.jpg","121.jpg","122.jpg","123.png","124.jpg","125.jpg","126.jpg","127.jpg","128.png","129.png","130.png","131.jpg","132.jpg","133.jpg","134.png","135.jpg","136.jpg","137.jpg","138.jpg","139.jpg","140.jpg","141.png","142.jpg","143.png","144.jpg","145.jpg","146.jpg","147.jpg","148.jpg","149.jpg","150.png","151.jpg","152.png","153.jpg","154.png","155.jpg","156.jpg","157.jpg","158.jpg","159.jpg","160.jpg","161.jpg","162.jpg","163.png","164.jpg","165.jpg","166.jpg","167.png","168.jpg","169.jpg","170.jpg","171.png","172.jpg","173.jpg","174.jpg","175.jpeg","176.png","177.jpg","178.jpg","179.jpg","180.jpg","181.jpg","182.png","183.jpg","184.jpg","185.jpg","186.jpeg","187.jpg","188.jpg","189.jpg","190.jpg","191.jpeg","192.jpg","193.png","194.png","195.jpg","196.mp4","197.mp4","198.mp4","199.mp4","200.mp4"];
+const $=q=>document.querySelector(q), stage=$('main'),grid=$('section'),dlg=$('dialog:not(#about)');
+const groups={
+'Упаковка и мерч':['kenya-aa.jpg',107,155,94,105,56,127,153,159,192,22,44,35,142,58,124,173,29,34,45,93,118,121,122,131,156,168,191],
+'Полиграфия':[76,160,108,73,170,23,26,30,43,47,50,53,70,77,81,90,97,102,120,125,126,132,133,146,158,162,172,179,184],
+'Диджитал-реклама':[130,138,21,119,135,55,3,5,7,10,12,14,15,19,33,36,40,48,54,62,63,64,65,66,68,69,75,78,79,84,85,87,96,98,99,100,101,104,111,113,115,137,139,140,141,145,147,148,157,163,165,166,175,177,185,187,188,195],
+'Наружная реклама и оформление':['coffee-van.jpg',86,116,91,92,46,60,144,174,181,183],
+'Иллюстрации':[95,114,17,20,27,28,31,32,51,72,103,180,186],
+'Видео':[196,197,198,199],'Тату-эскизы':["tattoo/colour.jpg","tattoo/butterfly.jpg","tattoo/mask.jpg","tattoo/milk.jpg","tattoo/spider.jpg","tattoo/placement.jpg","tattoo/abstract.jpg","tattoo/lantern.jpg","tattoo/guitar.jpg"]};
+const resolve=ids=>ids.map(id=>typeof id==="string"?id:library.find(f=>parseInt(f)===id));
+const picks=resolve([107,76,138,94,119,155,86,56,130,73,160,192,116,127,135,105,91,21,153,108]);
+let files=picks;
+$('#bio').onclick=()=>$('#about').showModal();
+$('#back').onclick=()=>$('#about').close();
+let angle=0,start=null,moved=false,index=0;
+let en=false;
+function media(i,full=false){
+ const video=files[i].endsWith('.mp4'), el=document.createElement(video?'video':'img');
+ if(video){el.controls=full;el.muted=!full;el.playsInline=true;el.preload='metadata'}
+ else{el.alt=(en?'Work ':'Работа ')+(i+1);el.loading=full?'eager':'lazy'}
+ el.src='media/'+files[i]+(video&&!full?'#t=0.1':'');return el
+}
+function show(i){
+ const n=grid.hidden?20:files.length;
+ index=(i+n)%n;
+ $('article').replaceChildren(media(index,true));
+ $('nav span').textContent=(index+1)+' / '+n;
+ if(!dlg.open)dlg.showModal()
+}
+function card(parent,i){
+ const b=document.createElement('button');b.setAttribute('aria-label',(en?'Open work ':'Открыть работу ')+(i+1));b.append(media(i));
+ b.onclick=e=>{if(!e.detail||parent===grid||!moved)show(i)};
+ b.style.setProperty('--wait',Math.min(i,14)*26+'ms');parent.append(b);return b
+}
+const cards=files.slice(0,20).map((_,i)=>card(stage,i));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),avatar=$('#avatar');
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+const ease=t=>t*t*(3-2*t);
+let pitch=.19,vx=0,vy=0,px=0,py=0,elapsed=0,then=performance.now();
+const points=cards.map((b,i)=>{
+ const y=1-(2*i+1)/cards.length,r=Math.sqrt(1-y*y),a=i*2.399963;
+ b.firstChild.loading='eager';
+ return [r*Math.cos(a),y,r*Math.sin(a)]
+});
+function draw(){
+ const w=stage.clientWidth,h=stage.clientHeight;
+ const tilt=pitch+py*.075,spin=angle+px*.09;
+ const t=reduced.matches?3000:elapsed;
+ avatar.style.transform='translate('+px*12+'px,calc(3% + '+py*9+'px)) rotate('+px*4+'deg) scale('+(.68+.32*ease(Math.min(t/850,1)))+')';
+ cards.forEach((b,i)=>{
+ const [x,y,z]=points[i],u=x*Math.cos(spin)+z*Math.sin(spin),v=z*Math.cos(spin)-x*Math.sin(spin);
+ const depth=v*Math.cos(tilt)+y*Math.sin(tilt),height=y*Math.cos(tilt)-v*Math.sin(tilt);
+ const p=ease(clamp((t-650-i*24)/1350,0,1)),a=i*Math.PI/10+Math.min(t,2300)*.0017;
+ const intro=ease(clamp((t-i*23)/550,0,1));
+ const scale=1/(1-depth*.28);
+ const dx=u*.382*scale*p+Math.sin(a)*.23*(1-p);
+ const dy=height*.38*scale*p+Math.cos(a)*.28*(1-p);
+ const near=clamp(Math.hypot(dx/.27,dy/.32),0,1);
+ const size=intro*((1-p)*.51+p*(.82+.37*depth)*(.58+.42*near));
+ b.style.transform='translate(-50%,-50%) translate3d('+dx*w+'px,'+dy*h+'px,0) scale('+size+') rotate('+((1-p)*a*27+u*7)+'deg)';
+ b.style.opacity=intro*(.72+.28*depth);
+ b.style.setProperty('--layer',Math.round(30+depth*20))
+ })
+}
+stage.onpointerdown=e=>{
+ if(!e.isPrimary)return;
+ elapsed=3000;vx=vy=0;moved=false;
+ start={x:e.clientX,y:e.clientY};e.target.setPointerCapture(e.pointerId)
+};
+stage.onpointermove=e=>{
+ if(!e.isPrimary)return;
+ if(!reduced.matches){px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1}
+ if(!start)return;
+ const x=e.clientX-start.x,y=e.clientY-start.y;
+ if(!moved&&Math.hypot(x,y)<4)return;
+ moved=true;start={x:e.clientX,y:e.clientY};
+ vx=clamp(x*.006,-.09,.09);vy=clamp(y*.006,-.09,.09);
+ angle+=vx;pitch+=vy;draw()
+};
+stage.onpointerleave=()=>{px=py=0};
+stage.onlostpointercapture=()=>start=null;
+stage.onwheel=e=>{
+ if(e.ctrlKey)return;
+ e.preventDefault();elapsed=3000;
+ vx=clamp(vx+(e.deltaX+e.deltaY)*.00035,-.1,.1);
+ if(reduced.matches){angle+=vx;vx=0;draw()}
+};
+window.onresize=draw;draw();
+const rotationPool=[...new Set(resolve(Object.values(groups).flat()))].filter(f=>!f.endsWith('.mp4'));
+const rotationInterval=10000;
+let queue=[],pending=null,remaining=rotationInterval,lastTick=performance.now();
+function prepareSelection(){
+ const next=[];
+ while(next.length<cards.length){
+  if(!queue.length){
+   queue=rotationPool.filter(f=>!picks.includes(f)&&!next.includes(f));
+   for(let j=queue.length-1;j>0;j--){
+    const k=Math.floor(Math.random()*(j+1));
+    [queue[j],queue[k]]=[queue[k],queue[j]]
+   }
+  }
+  next.push(queue.pop())
+ }
+ const batch={next,ready:false};
+ batch.images=next.map(file=>{const img=new Image();img.src='media/'+file;return img});
+ Promise.all(batch.images.map(img=>img.decode())).then(()=>batch.ready=true).catch(()=>{if(pending===batch)pending=null});
+ return batch
+}
+setInterval(()=>{
+ const now=performance.now(),delta=Math.min(500,now-lastTick);lastTick=now;
+ if(document.hidden||stage.hidden||dlg.open||about.open||start||$('#toggle').disabled)return;
+ remaining-=delta;
+ if(remaining<=3500&&!pending)pending=prepareSelection();
+ if(remaining>0||!pending?.ready)return;
+ const batch=pending;pending=null;remaining=rotationInterval;
+ picks.splice(0,picks.length,...batch.next);
+ cards.forEach((card,i)=>{
+  const img=batch.images[i];img.alt=(en?'Work ':'Работа ')+(i+1);
+  const old=card.firstElementChild;
+  card.replaceChildren(img);
+  if(!reduced.matches){
+   const timing={duration:600,delay:i*22,fill:'backwards',easing:'ease-in-out'};
+   old.alt='';old.style.cssText='position:absolute;inset:0';card.append(old);
+   old.animate([{opacity:1},{opacity:0}],timing).finished.then(()=>old.remove());
+   img.animate([{opacity:0},{opacity:1}],timing)
+  }
+ })
+},150);
+function animate(now){
+ const dt=Math.min(50,now-then);then=now;
+ if(!stage.hidden&&!dlg.open&&!$('#about').open&&!reduced.matches){
+ elapsed+=dt;
+ if(!start){
+ const resting=!stage.querySelector('button:hover,button:focus-visible');
+ angle+=(vx+(resting ? .00165 : 0))*dt/16;
+ pitch+=vy*dt/16;
+ vx*=Math.exp(-dt/320);vy*=Math.exp(-dt/320)
+ }
+ draw()
+ }
+ requestAnimationFrame(animate)
+}
+requestAnimationFrame(animate);
+
+const filters=$('#filters');
+const decks=[
+ [12,'ЭКО-культура · Евразия','ECO-Culture · Eurasia'],
+ [6,'Мама варит кофе · VK Fest 2024','Mama Varit Kofe · VK Fest 2024'],
+ [14,'Ярмарка в ОАЭ','UAE trade fair'],
+ [10,'Лепим и Варим · Приведи друга','Lepim i Varim · Refer a friend'],
+ [5,'Итоги 2023 года','2023 in review'],
+ [7,'ЭКО-культура · Green Land','ECO-Culture · Green Land'],
+ [1,'Солнечный дар · КИФ','Solnechny Dar · Caucasus Investment Forum'],
+ [8,'Предложение для партнёров','Partnership proposal'],
+ [3,'От импортозависимости к агроинновациям','From import dependence to agricultural innovation'],
+ [9,'Кофейня в парке Кашкадан','Coffee shop in Kashkadan Park'],
+ [16,'ECO-Culture · UAE 2025','ECO-Culture · UAE 2025'],
+ [2,'Тепличный комплекс «Омский»','Omsky greenhouse complex'],
+ [4,'Показатели качества продукции','Product quality indicators'],
+ [11,'Тепличные или грунтовые?','Greenhouse or field-grown?'],
+ [13,'ЭКО-культура · О компании','ECO-Culture · Company profile'],
+ [15,'ЭКО-культура · 2025','ECO-Culture · 2025']
+];
+function renderDecks(){
+ grid.replaceChildren();
+ for(const [id,ru,english] of decks){
+ const a=document.createElement('a'),img=new Image(),label=document.createElement('span'),meta=document.createElement('small');
+ a.className='deck';a.target='_blank';a.rel='noopener';
+ const path='media/presentations/'+id;
+ a.href=path+'.pdf';img.src=path+'.jpg';img.alt='';
+ label.textContent=en?english:ru;meta.textContent='PDF ↗';
+ a.append(img,label,meta);grid.append(a)
+ }
+}
+function choose(btn,ids){
+ $('#soon').hidden=true;files=resolve(ids||[]);grid.replaceChildren();if(!ids)renderDecks();
+ files.forEach((_,i)=>card(grid,i));
+ for(const b of filters.children)b.classList.toggle('active',b===btn)
+}
+for(const [name,ids] of Object.entries({'Все':Object.values(groups).flat(),...groups,'Презентации':null})){
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>choose(b,ids);filters.append(b)
+}
+$('#toggle').onclick=async()=>{
+ const btn=$('#toggle');btn.disabled=true;
+ if(!reduced.matches){
+ const out=grid.hidden?stage:grid;
+ await out.animate([{opacity:1},{opacity:0,transform:'scale(.89)'}],{duration:270,easing:'ease-in'}).finished
+ }
+ btn.disabled=false;
+ $('#soon').hidden=true;grid.hidden=!grid.hidden;filters.hidden=grid.hidden;
+ stage.hidden=$('footer').hidden=!grid.hidden;
+ $('#toggle').textContent=projectLabel();
+ if(grid.hidden){files=picks;elapsed=0;vx=vy=0;draw()}else filters.firstChild.click();
+ window.scrollTo(0,0)
+};
+
+$('#prev').onclick=()=>show(index-1);$('#next').onclick=()=>show(index+1);
+$('#exit').onclick=()=>dlg.close();dlg.onclose=()=>$('article').replaceChildren();
+document.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){const d=e.key==='ArrowLeft'?-1:1;if(dlg.open)show(index+d);else if(grid.hidden){angle+=d*Math.PI/10;draw()}}};
+
+const about=$('#about'), language=$('#lang');
+const jobs=[
+['Lepim i Varim','May 2026 — Dec 2026','Обновил экранное меню для 70 ресторанов. Создал дизайн-систему, чтобы команда могла быстро добавлять новые блюда по всей сети.','I redesigned digital menus for 70 restaurants and built a design system so the team could quickly roll out new dishes across the chain.'],
+['Rosinter Restaurants','Jan 2026 — May 2026','Для «IL Патио» разработал упаковку для доставки, от коробок для пиццы до пломб-стикеров. Обновлял меню и оформлял сезонные акции в ресторанах.','I designed delivery packaging for IL Patio, from pizza boxes to tamper seals. I also updated menus and created in-store materials for seasonal campaigns.'],
+['ECO-Culture Group','Dec 2024 — Dec 2025','Оформил участие холдинга в пяти выставках и форумах. Разработал дизайн стендов, упаковки, экранной графики и печатных материалов. Стенды посетили более 8 000 человек.','I designed exhibition stands, packaging, screen graphics and print materials for five trade shows and forums. The stands welcomed over 8,000 visitors.'],
+['TOPTOP','Nov 2024 — Jan 2025','Разработал упаковку и 3D-визуализации для новой линии косметики. Цветом и типографикой выделил продукты для разных типов кожи.','I designed packaging and 3D renders for a new cosmetics line. Colour and typography helped customers distinguish products for different skin types.'],
+['Mama Varit Kofe','Aug 2023 — Aug 2024','Создал цветовую навигацию по сортам кофе. Для малых тиражей предложил единую фирменную пачку со сменными этикетками, чтобы экономить на печати.','I colour-coded coffee varieties and designed a standard bag with interchangeable labels to keep printing costs down for small batches.'],
+['Vmyaso Burger Bar','Jul 2023 — Sep 2023','Придумал визуальную концепцию летней кампании. Адаптировал её для наружной рекламы, соцсетей и городских мероприятий, от меню до уличных флагов.','I developed the summer campaign concept and adapted it for outdoor ads, social posts and city events, from menus to street flags.'],
+['Coffee Records','Apr 2022 — May 2023','Создавал афиши и анонсы для соцсетей, чтобы рассказывать гостям о событиях кофейни. Готовил материалы для выставок.','I designed posters and social media announcements to promote café events and prepared materials for exhibitions.']
+];
+const note=document.createElement('aside');note.id='jobNote';note.hidden=true;about.append(note);
+let active=null,pinned=false,timer;
+function hideJob(){
+ clearTimeout(timer);
+ if(active)active.setAttribute('aria-expanded','false');
+ active=null;pinned=false;note.hidden=true
+}
+function placeJob(){
+ if(!active)return;
+ const r=active.getBoundingClientRect(),height=note.offsetHeight;
+ note.style.left=Math.max(8,Math.min(r.left,innerWidth-note.offsetWidth-16))+'px';
+ note.style.top=Math.max(6,r.top>=height+5?r.top-height-4:r.bottom+4)+'px'
+}
+function later(){clearTimeout(timer);if(!pinned)timer=setTimeout(hideJob,160)}
+note.onpointerenter=()=>clearTimeout(timer);note.onpointerleave=later;
+const employers=[...about.querySelectorAll('dt')].slice(1).map((dt,i)=>{
+ const btn=document.createElement('button'),date=dt.nextElementSibling;
+ const ru=[dt.textContent,date.textContent];
+ btn.className='employer';btn.setAttribute('aria-controls','jobNote');btn.setAttribute('aria-expanded','false');
+ dt.replaceChildren(btn);
+ const palette=[
+ ['#ff4fac','#ff9d75'],['#50ff90','#ddff39'],['#ff4949','#ff89b4'],
+ ['#32caff','#78ffef'],['#ffac29','#ff66c0'],['#aa87ff','#62dfff'],['#bffa42','#30efbf']
+ ][i];
+ btn.style.setProperty('--accent',palette[0]);
+ function reveal(lock){
+ note.style.background='linear-gradient(118deg,'+palette.join(',')+')';
+ hideJob();active=btn;pinned=lock;btn.setAttribute('aria-expanded','true');
+ if(innerWidth<=740)btn.parentElement.before(note);else about.append(note);note.textContent=jobs[i][en?3:2];note.hidden=false;placeJob()
+ }
+ btn.onpointerenter=e=>{if(e.pointerType==='mouse'&&active!==btn)reveal(false)};
+ btn.onpointermove=btn.onpointerenter;btn.onpointerleave=e=>{if(e.pointerType==='mouse')later()};
+ btn.onfocus=()=>{if(innerWidth>740&&btn.matches(':focus-visible'))reveal(false)};
+ btn.onblur=()=>{if(active===btn&&!pinned)later()};
+ btn.onclick=()=>active===btn&&pinned?hideJob():reveal(true);
+ return ()=>{btn.textContent=en?jobs[i][0]:ru[0];date.textContent=en?jobs[i][1]:ru[1];btn.setAttribute('aria-description',jobs[i][en?3:2])}
+});
+about.addEventListener('pointerdown',e=>{if(!note.contains(e.target)&&!e.target.closest('.employer'))hideJob()});
+about.addEventListener('scroll',()=>{if(!active)return;const r=active.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)hideJob();else placeJob()});about.addEventListener('close',hideJob);
+about.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){e.preventDefault();hideJob()}});
+window.addEventListener('resize',placeJob);
+function projectLabel(){return grid.hidden?(en?'Projects':'Проекты'):(en?'← Back':'← Назад')}
+const translations=[
+ ['#fact','A little-known fact about me: I used to work as a tattoo artist and draw custom tattoo designs.'],
+ ['#soon','Tattoo drawings coming soon.'],
+ ['title','Kirill Tveryakov — Portfolio'],['#bio','About me'],['.identity','Kirill Tveryakov'],['#back','Close ×'],['#exit','Close ×'],
+ ['#about h1','Kirill Tveryakov'],['#about h2','Experience'],
+ ['#about p:first-of-type','I’m a graphic and communication designer. I create visual systems for brands across packaging, menus, outdoor advertising and digital campaigns.'],
+ ['#about p:last-of-type','I use typography, composition and detail to make a brand recognisable on everything from a coffee cup to a billboard.'],
+ ['#about a','Message me on Telegram ↗'],['footer span','↔ Drag to rotate'],
+ ...['All','Packaging & merch','Print','Digital ads','Outdoor & spaces','Illustrations','Video','Tattoo designs','Presentations'].map((s,i)=>['#filters button:nth-child('+(i+1)+')',s])
+].map(([sel,english])=>{const node=$(sel).firstChild;return [node,node.nodeValue,english]});
+function translate(){if(grid.querySelector('.deck'))renderDecks();
+ document.documentElement.lang=en?'en':'ru';
+ language.textContent=en?'RU':'EN';language.setAttribute('aria-label',en?'Switch to Russian':'Переключить на английский');
+ translations.forEach(([node,ru,eng])=>node.nodeValue=en?eng:ru);
+ employers.forEach(update=>update());
+ $('#toggle').textContent=projectLabel();
+ $('.cv').href=en?'cv-en.pdf':'cv-ru.pdf';
+ $('.cv').setAttribute('aria-label',en?'Open CV in English (PDF, new tab)':'Открыть резюме в PDF в новой вкладке');
+ avatar.alt=en?'Kirill Tveryakov — 3D avatar':'Кирилл Тверяков — 3D-аватар';
+ $('#prev').setAttribute('aria-label',en?'Previous work':'Предыдущая работа');
+ $('#next').setAttribute('aria-label',en?'Next work':'Следующая работа');
+ for(const container of [stage,grid])container.querySelectorAll('button').forEach((b,i)=>{
+ b.setAttribute('aria-label',(en?'Open work ':'Открыть работу ')+(i+1));
+ if(b.firstChild.tagName==='IMG')b.firstChild.alt=(en?'Work ':'Работа ')+(i+1)
+ })
+}
+try{en=localStorage.getItem('tveryakov.lang')==='en'}catch{}
+translate();
+language.onclick=()=>{en=!en;translate();try{localStorage.setItem('tveryakov.lang',document.documentElement.lang)}catch{}};
+</script></html>
+
+
+
+
+
+
