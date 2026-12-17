@@ -95,8 +95,35 @@ section button{animation-delay:var(--wait)}
 .deck img{width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:#121212;transition:opacity .2s}
 .deck:hover img{opacity:.8}.deck small{color:#aaa}
 </style>
-<header><div class="introLinks"><button id="bio">Обо мне</button><a class="cv" href="cv-ru.pdf" target="_blank" rel="noopener" aria-label="Открыть резюме в PDF в новой вкладке">CV ↗</a></div><div class="identity">Кирилл Тверяков<small>Graphic / Communication Designer</small></div><div class="links"><button id="lang">EN</button><button id="toggle">Проекты</button><a href="https://t.me/Kickbonus" target="_blank" rel="noopener">Telegram ↗</a></div></header>
-<dialog id="about"><button id="back">Закрыть ×</button><h1>Кирилл Тверяков</h1><p>Я графический и коммуникационный дизайнер. Разрабатываю визуальные системы для брендов — от упаковки и меню до наружной и цифровой рекламы.</p><p>Работаю с типографикой, композицией и деталями, чтобы бренд оставался узнаваемым и на кофейном стакане, и на городском билборде.</p><aside id="fact">Мало кто знает, что раньше я работал тату-мастером и рисовал эскизы для татуировок.</aside><h2>Опыт работы</h2><dl><div><dt>???</dt><dd>??? — ???</dd></div><div><dt>ЛЕПИМ и ВАРИМ</dt><dd>май 2026 — дек 2026</dd></div><div><dt>Росинтер Ресторантс</dt><dd>янв 2026 — май 2026</dd></div><div><dt>АПХ ЭКО-культура</dt><dd>дек 2024 — дек 2025</dd></div><div><dt>TOPTOP</dt><dd>ноя 2024 — янв 2025</dd></div><div><dt>МАМА ВАРИТ КОФЕ</dt><dd>авг 2023 — авг 2024</dd></div><div><dt>Бургерная Вмясо</dt><dd>июл 2023 — сен 2023</dd></div><div><dt>Кофейня coffee records</dt><dd>апр 2022 — май 2023</dd></div></dl><a href="https://t.me/Kickbonus">Написать в Telegram ↗</a></dialog>
+<style id="fluted-garden-style">
+:root{--garden-image:url("media/fluted-garden.webp");--garden-position:50% 54%}
+html{background:#253539}
+body{min-height:100svh;background:transparent;position:relative;isolation:isolate}
+#flutedGarden{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#35474b var(--garden-image) var(--garden-position)/cover no-repeat}
+#flutedGarden video{width:100%;height:100%;object-fit:cover;object-position:var(--garden-position);position:absolute;inset:0;pointer-events:none}
+#flutedGarden::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,22,.77) 0%,rgba(9,20,23,.66) 9%,rgba(11,24,28,.26) 26%,transparent 46%,transparent 70%,rgba(6,14,15,.20) 90%,rgba(6,14,15,.49) 100%)}
+header,footer{background:transparent}
+header{isolation:isolate;text-shadow:0 1px 5px #0e171cdb}
+header::before{content:"";position:absolute;z-index:-1;inset:0 0 -18px;pointer-events:none;background:linear-gradient(180deg,#0d181b38,#0d181b25 72%,transparent)}
+header .cv{text-shadow:none}
+header small{color:#f3f5f5}
+#toggle{border-color:#e4edf1aa}
+footer span{color:white;text-shadow:0 1px 5px #071413,0 0 12px #071413;font-size:12px}
+#filters button,#soon{color:#f4f6f7;text-shadow:0 1px 5px #091419,0 0 9px #0a161c}
+#filters button.active{color:#efff91}
+.deck small{color:#f1f3f4}
+dialog{background:linear-gradient(#0b171bdf,#0a161be8),var(--garden-image) var(--garden-position)/cover no-repeat}
+dialog::backdrop{background:#0b141a62}
+dialog nav #prev,dialog nav #next{white-space:nowrap}
+@media(max-width:600px){:root{--garden-position:55% 54%}
+ #flutedGarden::after{background:linear-gradient(180deg,#0b161be0 0%,#0b161bb4 13%,#0b161b42 30%,transparent 52%,transparent 74%,#0a161b8c 100%)}
+ dialog nav{font-size:11px;gap:7px}dialog nav>span{text-align:center}
+}
+@media(prefers-reduced-motion:reduce){#flutedGarden video{display:none}}
+</style>
+<div id="flutedGarden" aria-hidden="true"><video muted playsinline loop preload="none" disablepictureinpicture></video></div>
+<header><div class="introLinks"><button id="bio">Обо мне</button><a class="cv" href="cv-ru.pdf" target="_blank" rel="noopener" aria-label="Открыть резюме в PDF в новой вкладке">CV</a></div><div class="identity">Кирилл Тверяков<small>Graphic / Communication Designer</small></div><div class="links"><button id="lang">EN</button><button id="toggle">Проекты</button><a href="https://t.me/Kickbonus" target="_blank" rel="noopener">Telegram</a></div></header>
+<dialog id="about"><button id="back">Закрыть</button><h1>Кирилл Тверяков</h1><p>Я графический и коммуникационный дизайнер. Разрабатываю визуальные системы для брендов — от упаковки и меню до наружной и цифровой рекламы.</p><p>Работаю с типографикой, композицией и деталями, чтобы бренд оставался узнаваемым и на кофейном стакане, и на городском билборде.</p><aside id="fact">Мало кто знает, что раньше я работал тату-мастером и рисовал эскизы для татуировок.</aside><h2>Опыт работы</h2><dl><div><dt>???</dt><dd>??? — ???</dd></div><div><dt>ЛЕПИМ и ВАРИМ</dt><dd>май 2026 — дек 2026</dd></div><div><dt>Росинтер Ресторантс</dt><dd>янв 2026 — май 2026</dd></div><div><dt>АПХ ЭКО-культура</dt><dd>дек 2024 — дек 2025</dd></div><div><dt>TOPTOP</dt><dd>ноя 2024 — янв 2025</dd></div><div><dt>МАМА ВАРИТ КОФЕ</dt><dd>авг 2023 — авг 2024</dd></div><div><dt>Бургерная Вмясо</dt><dd>июл 2023 — сен 2023</dd></div><div><dt>Кофейня coffee records</dt><dd>апр 2022 — май 2023</dd></div></dl><a href="https://t.me/Kickbonus">Написать в Telegram</a></dialog>
 <style>
 main #avatar.punk-avatar{position:relative;inset:auto;display:block;width:auto;height:min(32svh,32vw);aspect-ratio:640/827;z-index:53;pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;line-height:0;touch-action:manipulation;transition:transform .32s cubic-bezier(.2,.7,.3,1)}
 main #avatar.punk-avatar:hover,main #avatar.punk-avatar:focus-visible{z-index:57}
@@ -125,8 +152,8 @@ main #avatar.punk-avatar:focus-visible{outline:2px solid #dfff40;outline-offset:
  </g></g>
 </g></svg></button></main>
 <div id="filters" hidden></div><p id="soon" hidden>Скоро здесь появятся тату-эскизы.</p><section hidden></section>
-<footer><span>↔ Крутите галерею</span></footer>
-<dialog><nav><button id="prev">←</button><span></span><button id="next">→</button><button id="exit">Закрыть ×</button></nav><article></article></dialog>
+<footer><span>Крутите галерею</span></footer>
+<dialog><nav><button id="prev">Назад</button><span></span><button id="next">Вперёд</button><button id="exit">Закрыть</button></nav><article></article></dialog>
 <script>
 const library=["3.jpg","5.jpg","7.jpg","8.svg","10.jpg","12.jpg","14.jpg","15.jpg","16.png","17.jpeg","18.png","19.jpg","20.png","21.jpg","22.jpg","23.jpg","24.png","25.png","26.jpg","27.jpg","28.jpg","29.jpeg","30.jpg","31.png","32.jpg","33.jpg","34.jpg","35.jpg","36.jpg","39.png","40.jpg","41.png","42.webp","43.jpg","44.jpg","45.jpg","46.jpg","47.jpg","48.png","49.png","50.jpg","51.jpg","52.jpg","53.jpg","54.jpg","55.jpg","56.jpg","57.png","58.jpg","59.png","60.jpg","61.png","62.jpg","63.jpg","64.jpg","65.png","66.jpg","67.jpg","68.jpg","69.jpg","70.jpg","71.png","72.jpg","73.jpg","74.png","75.jpg","76.jpg","77.jpg","78.jpg","79.jpg","80.jpg","81.jpg","82.png","83.jpg","84.jpeg","85.jpg","86.jpg","87.jpg","88.png","89.jpg","90.jpg","91.jpg","92.jpg","93.jpg","94.jpg","95.jpg","96.jpg","97.jpg","98.jpg","99.jpg","100.jpg","101.jpg","102.jpg","103.jpg","104.jpeg","105.jpg","106.jpg","107.jpg","108.jpg","109.jpg","110.png","111.jpg","112.jpg","113.jpg","114.jpg","115.jpg","116.jpg","117.png","118.jpg","119.jpg","120.jpg","121.jpg","122.jpg","123.png","124.jpg","125.jpg","126.jpg","127.jpg","128.png","129.png","130.png","131.jpg","132.jpg","133.jpg","134.png","135.jpg","136.jpg","137.jpg","138.jpg","139.jpg","140.jpg","141.png","142.jpg","143.png","144.jpg","145.jpg","146.jpg","147.jpg","148.jpg","149.jpg","150.png","151.jpg","152.png","153.jpg","154.png","155.jpg","156.jpg","157.jpg","158.jpg","159.jpg","160.jpg","161.jpg","162.jpg","163.png","164.jpg","165.jpg","166.jpg","167.png","168.jpg","169.jpg","170.jpg","171.png","172.jpg","173.jpg","174.jpg","175.jpeg","176.png","177.jpg","178.jpg","179.jpg","180.jpg","181.jpg","182.png","183.jpg","184.jpg","185.jpg","186.jpeg","187.jpg","188.jpg","189.jpg","190.jpg","191.jpeg","192.jpg","193.png","194.png","195.jpg","196.mp4","197.mp4","198.mp4","199.mp4","200.mp4"];
 const $=q=>document.querySelector(q), stage=$('main'),grid=$('section'),dlg=$('dialog:not(#about)');
@@ -298,7 +325,7 @@ function renderDecks(){
  a.className='deck';a.target='_blank';a.rel='noopener';
  const path='media/presentations/'+id;
  a.href=path+'.pdf';img.src=path+'.jpg';img.alt='';
- label.textContent=en?english:ru;meta.textContent='PDF ↗';
+ label.textContent=en?english:ru;meta.textContent='PDF';
  a.append(img,label,meta);grid.append(a)
  }
 }
@@ -379,15 +406,15 @@ about.addEventListener('pointerdown',e=>{if(!note.contains(e.target)&&!e.target.
 about.addEventListener('scroll',()=>{if(!active)return;const r=active.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)hideJob();else placeJob()});about.addEventListener('close',hideJob);
 about.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){e.preventDefault();hideJob()}});
 window.addEventListener('resize',placeJob);
-function projectLabel(){return grid.hidden?(en?'Projects':'Проекты'):(en?'← Back':'← Назад')}
+function projectLabel(){return grid.hidden?(en?'Projects':'Проекты'):(en?'Back':'Назад')}
 const translations=[
  ['#fact','A little-known fact about me: I used to work as a tattoo artist and draw custom tattoo designs.'],
  ['#soon','Tattoo drawings coming soon.'],
- ['title','Kirill Tveryakov — Portfolio'],['#bio','About me'],['.identity','Kirill Tveryakov'],['#back','Close ×'],['#exit','Close ×'],
+ ['title','Kirill Tveryakov — Portfolio'],['#bio','About me'],['.identity','Kirill Tveryakov'],['#back','Close'],['#exit','Close'],['#prev','Previous'],['#next','Next'],
  ['#about h1','Kirill Tveryakov'],['#about h2','Experience'],
  ['#about p:first-of-type','I’m a graphic and communication designer. I create visual systems for brands across packaging, menus, outdoor advertising and digital campaigns.'],
  ['#about p:last-of-type','I use typography, composition and detail to make a brand recognisable on everything from a coffee cup to a billboard.'],
- ['#about a','Message me on Telegram ↗'],['footer span','↔ Drag to rotate'],
+ ['#about a','Message me on Telegram'],['footer span','Drag to rotate'],
  ...['All','Packaging & merch','Print','Digital ads','Outdoor & spaces','Illustrations','Video','Tattoo designs','Presentations'].map((s,i)=>['#filters button:nth-child('+(i+1)+')',s])
 ].map(([sel,english])=>{const node=$(sel).firstChild;return [node,node.nodeValue,english]});
 function translate(){if(grid.querySelector('.deck'))renderDecks();
@@ -476,5 +503,22 @@ language.onclick=()=>{en=!en;translate();try{localStorage.setItem('tveryakov.lan
    requestAnimationFrame(frame);
  }
  requestAnimationFrame(frame);
+})();
+</script>
+<script id="fluted-garden-motion">
+(() => {
+ const root=document.getElementById('flutedGarden');
+ const video=root.querySelector('video');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const saveData=!!navigator.connection?.saveData;
+ function sync(){
+  if(reduce.matches||saveData||document.hidden){video.pause();return;}
+  if(!video.hasAttribute('src'))video.src='media/fluted-garden.mp4';
+  video.muted=true;
+  video.play().catch(()=>{});
+ }
+ reduce.addEventListener('change',sync);
+ document.addEventListener('visibilitychange',sync);
+ sync();
 })();
 </script>
