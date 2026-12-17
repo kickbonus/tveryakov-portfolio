@@ -165,6 +165,11 @@ article.with-caption > .work-details{width:100%;height:auto;min-width:0;box-sizi
  article.with-caption > .work-details{padding:18px;border-radius:16px}
 }
 </style>
+<style id="ordered-series-style">
+.series-heading{grid-column:1/-1;margin:38px 0 0;padding:0 0 12px;border-bottom:1px solid #f5f5f557;font-size:clamp(22px,3vw,39px);line-height:1.04;font-weight:600;letter-spacing:-.043em;color:#f8f8f8;text-shadow:0 1px 5px #111,0 1px 18px #13171a}
+.series-heading:first-child{margin-top:0}
+@media(max-width:650px){.series-heading{margin-top:24px;padding-bottom:8px}}
+</style>
 <header><div class="introLinks"><button id="bio">Обо мне</button><a class="cv" href="cv-ru.pdf" target="_blank" rel="noopener" aria-label="Открыть резюме в PDF в новой вкладке">CV</a></div><div class="identity">Кирилл Тверяков<small>Graphic / Communication Designer</small></div><div class="links"><button id="lang">EN</button><button id="toggle">Проекты</button><a href="https://t.me/Kickbonus" target="_blank" rel="noopener">Telegram</a></div></header>
 <dialog id="about"><button id="back">Закрыть</button><h1>Кирилл Тверяков</h1><p>Я графический и коммуникационный дизайнер. Разрабатываю визуальные системы для брендов — от упаковки и меню до наружной и цифровой рекламы.</p><p>Работаю с типографикой, композицией и деталями, чтобы бренд оставался узнаваемым и на кофейном стакане, и на городском билборде.</p><aside id="fact">Мало кто знает, что раньше я работал тату-мастером и рисовал эскизы для татуировок.</aside><h2>Опыт работы</h2><dl><div><dt>???</dt><dd>??? — ???</dd></div><div><dt>ЛЕПИМ и ВАРИМ</dt><dd>май 2026 — дек 2026</dd></div><div><dt>Росинтер Ресторантс</dt><dd>янв 2026 — май 2026</dd></div><div><dt>АПХ ЭКО-культура</dt><dd>дек 2024 — дек 2025</dd></div><div><dt>TOPTOP</dt><dd>ноя 2024 — янв 2025</dd></div><div><dt>МАМА ВАРИТ КОФЕ</dt><dd>авг 2023 — авг 2024</dd></div><div><dt>Бургерная Вмясо</dt><dd>июл 2023 — сен 2023</dd></div><div><dt>Кофейня coffee records</dt><dd>апр 2022 — май 2023</dd></div></dl><a href="https://t.me/Kickbonus">Написать в Telegram</a></dialog>
 <style>
@@ -208,7 +213,10 @@ const groups={
 'Иллюстрации':[95,114,17,20,27,28,31,32,51,72,103,180,186],
 'Видео':[196,197,198,199],'Тату-эскизы':["tattoo/colour.jpg","tattoo/butterfly.jpg","tattoo/mask.jpg","tattoo/milk.jpg","tattoo/spider.jpg","tattoo/placement.jpg","tattoo/abstract.jpg","tattoo/lantern.jpg","tattoo/guitar.jpg"]};
 const resolve=ids=>ids.map(id=>typeof id==="string"?id:library.find(f=>parseInt(f)===id));
-const picks=resolve([107,76,138,94,119,155,86,56,130,73,160,192,116,127,135,105,91,21,153,108]);
+const orderedSeries=[["ЭКО-культура · Томатный Оскар","ECO-Culture · Tomato Oscars",["130.png","48.png","65.png","141.png"]],["ЭКО-культура","ECO-Culture",["101.jpg","40.jpg","36.jpg","78.jpg","113.jpg","56.jpg","91.jpg","84.jpeg","185.jpg","50.jpg","46.jpg","191.jpeg","60.jpg","135.jpg","99.jpg","62.jpg","163.png","139.jpg","119.jpg","177.jpg","114.jpg","29.jpeg","120.jpg","122.jpg","131.jpg","168.jpg","30.jpg","104.jpeg","175.jpeg","187.jpg"]],["ЛЕПИМ и ВАРИМ","Lepim i Varim",["75.jpg","165.jpg","108.jpg","145.jpg","157.jpg","55.jpg","166.jpg","26.jpg","97.jpg","34.jpg","45.jpg","179.jpg"]],["Мама варит кофе","Mama Varit Kofe",["107.jpg","kenya-aa.jpg","159.jpg","58.jpg","124.jpg","22.jpg","44.jpg","153.jpg","160.jpg","142.jpg","118.jpg","76.jpg","180.jpg","90.jpg","102.jpg","125.jpg","54.jpg","85.jpg","69.jpg","53.jpg","158.jpg","181.jpg","86.jpg","92.jpg","144.jpg"]],["IL Патио и Росинтер","IL Patio & Rosinter",["66.jpg","79.jpg","116.jpg","43.jpg","174.jpg","184.jpg"]],["Клиника Гурьянова","Gurianov Clinic",["5.jpg","12.jpg","14.jpg","3.jpg","7.jpg","10.jpg","15.jpg"]],["TOPTOP STUDIO","TOPTOP STUDIO",["87.jpg","73.jpg","47.jpg","70.jpg","77.jpg","146.jpg"]],["Внутри","Vnutri Studio",["21.jpg","188.jpg","64.jpg","81.jpg","100.jpg","170.jpg"]],["Сбер 185 · концепция мерча","Sber 185 · Merch concept",["147.jpg","27.jpg"]],["Virtualcards","Virtualcards",["68.jpg","63.jpg","98.jpg"]],["Фатера","Fatera",["195.jpg","96.jpg"]],["COLIZEUM","COLIZEUM",["155.jpg","28.jpg"]],["Другие работы с упаковкой и мерчем","Other packaging & merch",["94.jpg","105.jpg","127.jpg","192.jpg","121.jpg","35.jpg","173.jpg","93.jpg","156.jpg","coffee-van.jpg"]],["Другие меню и промо","Other menus & promos",["33.jpg","140.jpg","148.jpg","23.jpg","126.jpg","132.jpg","133.jpg","162.jpg","172.jpg","111.jpg"]],["Персонажи и иллюстрации","Characters & illustrations",["20.png","31.png","72.jpg","95.jpg","17.jpeg","103.jpg","32.jpg","186.jpeg"]],["Другие проекты","Other projects",["138.jpg","51.jpg","19.jpg","115.jpg","137.jpg","183.jpg"]],["Тату-эскизы","Tattoo designs",["tattoo/colour.jpg","tattoo/butterfly.jpg","tattoo/milk.jpg","tattoo/spider.jpg","tattoo/abstract.jpg","tattoo/lantern.jpg","tattoo/placement.jpg","tattoo/mask.jpg","tattoo/guitar.jpg"]],["Видео","Video",["196.mp4","197.mp4","198.mp4","199.mp4"]]];
+const orderedWorks=orderedSeries.flatMap(series=>series[2]);
+const orderedPhotos=orderedWorks.filter(f=>!f.endsWith(".mp4"));
+const picks=orderedPhotos.slice(0,20);
 let files=picks;
 $('#bio').onclick=()=>$('#about').showModal();
 $('#back').onclick=()=>$('#about').close();
@@ -318,21 +326,10 @@ stage.onwheel=e=>{
  if(reduced.matches){angle+=vx;vx=0;draw()}
 };
 window.onresize=draw;draw();
-const rotationPool=[...new Set(resolve(Object.values(groups).flat()))].filter(f=>!f.endsWith('.mp4'));
-const rotationInterval=10000;
-let queue=[],pending=null,remaining=rotationInterval,lastTick=performance.now();
+const rotationInterval=14500;
+let photoCursor=picks.length,pending=null,remaining=rotationInterval,lastTick=performance.now();
 function prepareSelection(){
- const next=[];
- while(next.length<cards.length){
-  if(!queue.length){
-   queue=rotationPool.filter(f=>!picks.includes(f)&&!next.includes(f));
-   for(let j=queue.length-1;j>0;j--){
-    const k=Math.floor(Math.random()*(j+1));
-    [queue[j],queue[k]]=[queue[k],queue[j]]
-   }
-  }
-  next.push(queue.pop())
- }
+ const next=picks.map((_,i)=>orderedPhotos[(photoCursor+i)%orderedPhotos.length]);
  const batch={next,ready:false};
  batch.images=next.map(file=>{const img=new Image();img.src='media/'+file;return img});
  Promise.all(batch.images.map(img=>img.decode())).then(()=>batch.ready=true).catch(()=>{if(pending===batch)pending=null});
@@ -340,11 +337,12 @@ function prepareSelection(){
 }
 setInterval(()=>{
  const now=performance.now(),delta=Math.min(500,now-lastTick);lastTick=now;
- if(document.hidden||stage.hidden||dlg.open||about.open||start||$('#toggle').disabled)return;
+ if(document.hidden||stage.hidden||dlg.open||about.open||start||hoverCard||$('#toggle').disabled)return;
  remaining-=delta;
  if(remaining<=3500&&!pending)pending=prepareSelection();
  if(remaining>0||!pending?.ready)return;
  const batch=pending;pending=null;remaining=rotationInterval;
+ photoCursor=(photoCursor+picks.length)%orderedPhotos.length;
  picks.splice(0,picks.length,...batch.next);
  cards.forEach((card,i)=>{
   const img=batch.images[i];img.alt=(en?'Work ':'Работа ')+(i+1);
@@ -467,8 +465,22 @@ function renderDecks(){
  }
 }
 function choose(btn,ids){
- $('#soon').hidden=true;files=resolve(ids||[]);grid.replaceChildren();if(!ids)renderDecks();
- files.forEach((_,i)=>card(grid,i));
+ clearPreview();
+ $('#soon').hidden=true;
+ grid.replaceChildren();
+ if(!ids){files=[];renderDecks();}
+ else{
+  const allowed=new Set(resolve(ids));
+  files=[];
+  for(const [ru,english,list] of orderedSeries){
+   const members=list.filter(file=>allowed.has(file));
+   if(!members.length)continue;
+   const title=document.createElement('h2');title.className='series-heading';
+   title.dataset.ru=ru;title.dataset.en=english;title.textContent=en?english:ru;
+   grid.append(title);
+   for(const file of members){const i=files.push(file)-1;card(grid,i);}
+  }
+ }
  for(const b of filters.children)b.classList.toggle('active',b===btn)
 }
 for(const [name,ids] of Object.entries({'Все':Object.values(groups).flat(),...groups,'Презентации':null})){
@@ -553,6 +565,7 @@ function translate(){if(grid.querySelector('.deck'))renderDecks();
  document.documentElement.lang=en?'en':'ru';
  language.textContent=en?'RU':'EN';language.setAttribute('aria-label',en?'Switch to Russian':'Переключить на английский');
  translations.forEach(([node,ru,eng])=>node.nodeValue=en?eng:ru);
+ grid.querySelectorAll('.series-heading').forEach(title=>{title.textContent=en?title.dataset.en:title.dataset.ru;});
  employers.forEach(update=>update());
  $('#toggle').textContent=projectLabel();
  $('.cv').href=en?'cv-en.pdf':'cv-ru.pdf';
